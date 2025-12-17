@@ -136,40 +136,73 @@ const categories = [
 
 export default function Dashboard({gameName}) {
     return (
-        <div className="flex bg-gray-100 min-h-screen font-lato">
+        <div className="flex flex-col lg:flex-row bg-gray-100 min-h-screen font-lato">
 
-            <aside className="w-56 bg-white shadow-2xl border-r border-gray-300 px-2 ">
-                {categories.map((item, index) => (
-                    <div
-                        key={index}
-                        className="group flex items-center justify-between w-full border-b border-[#efefef] px-3 py-2  cursor-pointer transition-all duration-300 hover:bg-[#efefef]"
-                    >
+            <aside
+                className="
+    w-full lg:w-56
+    bg-white shadow-2xl
+    border-b lg:border-b-0 lg:border-r border-gray-300
+    px-2
+  "
+            >
+                {/* CATEGORY LIST */}
+                <div
+                    className="
+      flex lg:flex-col
+      gap-2
+      overflow-x-auto lg:overflow-x-visible
+      scrollbar-thin
+      scrollbar-thumb-gray-300 scrollbar-track-transparent
+      py-2
+    "
+                >
+                    {categories.map((item, index) => (
+                        <div
+                            key={index}
+                            className="
+          group
+          flex items-center justify-center lg:justify-between
+          gap-2
+          min-w-[120px] lg:min-w-full
+          border lg:border-b border-[#efefef]
+          rounded lg:rounded-none
+          px-3 py-2
+          cursor-pointer
+          transition-all duration-300
+          hover:bg-[#efefef]
+        "
+                        >
+                            {/* ICON + NAME */}
+                            <div className="flex items-center gap-2">
+                                <img
+                                    src={item.icon}
+                                    alt={item.name}
+                                    className="w-5 h-5 object-contain"
+                                />
+                                <span className="text-xs md:text-sm font-semibold capitalize whitespace-nowrap">
+                                    {item.name}
+                                </span>
+                            </div>
 
-                        <div className="flex items-center gap-3">
-                            <img
-                                src={item.icon}
-                                alt={item.name}
-                                className="w-5 h-5 object-contain"
-                            />
-                            <span className="text-xs md:text-sm font-lato font-semibold capitalize">
-                                {item.name}
-                            </span>
+                            {/* ARROW → only desktop */}
+                            <IoIosArrowForward className="hidden lg:block text-gray-300" />
                         </div>
+                    ))}
+                </div>
 
-
-                        <IoIosArrowForward className="text-gray-300" />
-                    </div>
-
-                ))}
-                <p className="text-sm py-1 px-4 flex items-center">Get Instant ID on whatsapp</p>
+                {/* BOTTOM TEXT → hide on mobile */}
+                <p className="hidden lg:flex text-sm py-2 px-4 items-center">
+                    Get Instant ID on whatsapp
+                </p>
             </aside>
 
 
             <div className="flex-1 flex flex-col">
-                <div className="flex">
-                    <main className="flex-1 px-3 py-2">
+                <div className="flex flex-col xl:flex-row">
+                    <main className="flex-1 px-2 sm:px-3 py-2">
 
-                        <div className="grid grid-cols-4 gap-1 mb-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1 mb-4">
                             {gifCard.map((game, i) => (
                                 <div
                                     key={i}
@@ -193,7 +226,7 @@ export default function Dashboard({gameName}) {
                         <CricketMarketCard gameName="Football" />
                     </main>
 
-                    <aside className="w-80 p-4">
+                    <aside className="w-full xl:w-8 p-3">
                         <div className=" rounded shadow mb-4 p-3 ">
                             <div>
                                 <div className="bg-gradient-to-r from-california-gold via-kawaii-yellow/90 to-gold py-1 px-2">
@@ -202,8 +235,10 @@ export default function Dashboard({gameName}) {
                             </div>
 
 
-                            <div className="h-72 w-full bg-white
-        rounded overflow-y-auto scrollbar-thin scrollbar-thumb-orange-700 scrollbar-track-orange-300">
+                            <div className="h-60 sm:h-72
+    w-full bg-white rounded
+    overflow-y-auto
+    scrollbar-thin scrollbar-thumb-orange-700 scrollbar-track-orange-300">
 
                                 <div className="flex flex-col items-center gap-3 py-3">
                                     <img src={roulette} alt="roulette" className="w-full object-contain" />
@@ -221,8 +256,7 @@ export default function Dashboard({gameName}) {
 
 
                             <div
-                                className="h-80 overflow-y-auto
-        scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-200"
+                                className="h-64 sm:h-80 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-200"
                             >
                                 <div className="grid grid-cols-2 gap-2">
                                     <div className="h-20 bg-white rounded">
@@ -251,8 +285,7 @@ export default function Dashboard({gameName}) {
                     </aside>
 
                 </div>
-                <section className="bg-white mt-3 p-4 shadow">
-
+                <section className="bg-white mt-3 p-3 sm:p-4 shadow">
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
                         {/* CARD 1 */}
